@@ -15,3 +15,13 @@ Daha fazla test yazabilirseniz harika olur!
 1. Şifrenin uzunluğunun belirtilen uzunlukla eşleşip eşleşmediğini test edin  
 2. Arka arkaya oluşturulan iki şifrenin farklı olup olmadığını test edin 
 """
+def test_password_length():
+    sayi = 100
+    password = generate_password(sayi)
+    assert len(password) == sayi
+
+def test_password_uniqueness():
+    sayi = 100
+    password1 = generate_password(sayi)
+    password2 = generate_password(sayi)
+    assert password1 != password2
