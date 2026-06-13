@@ -1,4 +1,5 @@
 import string
+
 from password.new_password import generate_password
 
 def test_password_characters():
@@ -15,3 +16,15 @@ Daha fazla test yazabilirseniz harika olur!
 1. Şifrenin uzunluğunun belirtilen uzunlukla eşleşip eşleşmediğini test edin  
 2. Arka arkaya oluşturulan iki şifrenin farklı olup olmadığını test edin 
 """
+
+
+def test_len_password():
+    sayi = 100
+    şifre1 = generate_password(sayi)
+    assert sayi == len(şifre1)
+
+def test_generate_password():
+    sayi = 100
+    şifre1=generate_password(sayi)
+    şifre2=generate_password(sayi)
+    assert  şifre2 != şifre1
